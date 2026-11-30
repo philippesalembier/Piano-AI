@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Piano &amp; AI – a musical dialogue between a pianist and an artificial entity</title>
+    <meta name="description" content="Piano & AI: a real-time improvisation system in which an AI listens to a pianist and answers with sound. Concerts since 2021 with Marco Mezquida, Ignasi Terraza, Francesco Tristano, Manel Camp, Lluïsa Espigolé and many others.">
+    <link rel="canonical" href="https://philippesalembier.github.io/piano-ai/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Piano & AI">
+    <meta property="og:description" content="A real-time musical interaction loop between a pianist and an artificial entity. Concerts, sessions and collaborations since 2021.">
+    <meta property="og:url" content="https://philippesalembier.github.io/piano-ai/">
+    <meta property="og:image" content="https://philippesalembier.github.io/piano-ai/img/system-loop.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+      {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Piano & AI",
+      "description": "A real-time musical interaction loop between a pianist and an artificial entity.",
+      "creator": {
+      "@type": "Person",
+      "name": "Philippe Salembier"
+      },
+      "dateCreated": "2021-07",
+      "url": "https://philippesalembier.github.io/piano-ai/"
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+      --bg:#0e1322;
+      --bg2:#161d33;
+      --ink:#e9e7f1;
+      --mute:#a4a8c0;
+      --line:#2a3352;
+      --key:#7fd6c8;
+      --warm:#f0b95a;
+      --r:6px
+      }
+      * {
+      box-sizing:border-box
+      }
+      body {
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font:400 1.05rem/1.65 Inter,system-ui,sans-serif;
+      -webkit-font-smoothing:antialiased
+      }
+      a {
+      color:var(--key);
+      text-underline-offset:3px
+      }
+      a:hover {
+      color:var(--warm)
+      }
+      :focus-visible {
+      outline:2px solid var(--warm);
+      outline-offset:3px
+      }
+      img {
+      max-width:100%;
+      height:auto;
+      display:block
+      }
+      h1,h2,h3 {
+      font-family:Fraunces,Georgia,serif;
+      font-weight:600;
+      line-height:1.15;
+      margin:0
+      }
+      .wrap {
+      max-width:62rem;
+      margin:0 auto;
+      padding:0 1.25rem
+      }
+      .narrow {
+      max-width:60rem
+      }
+      nav {
+      position:sticky;
+      top:0;
+      z-index:5;
+      background:rgba(14,19,34,.92);
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--line)
+      }
+      nav .wrap {
+      display:flex;
+      gap:1.4rem;
+      overflow-x:auto;
+      padding-top:.7rem;
+      padding-bottom:.7rem;
+      font-size:.92rem;
+      white-space:nowrap
+      }
+      nav a {
+      color:var(--mute);
+      text-decoration:none
+      }
+      nav a:hover {
+      color:var(--ink)
+      }
+      .hero {
+      padding:5rem 0 3rem
+      }
+      .hero h1 {
+      font-size:clamp(3rem,10vw,6.5rem);
+      letter-spacing:-.02em
+      }
+      .hero p {
+      font-size:1.25rem;
+      color:var(--mute);
+      margin:1.2rem 0 0;
+      max-width:60rem
+      }
+      .hero .links {
+      font-size:1rem;
+      margin-top:1.2rem
+      }
+      .idea {
+      width:100%;
+      max-width:56rem;
+      height:auto;
+      margin-top:2.5rem;
+      display:block
+      }
+      .idea text {
+      font-family:Inter,system-ui,sans-serif
+      }
+      .idea .flow {
+      animation:flow 1.6s linear infinite
+      }
+      @keyframes flow {
+      to {
+      stroke-dashoffset:-36
+      }
+
+      }
+      @media (prefers-reduced-motion:reduce) {
+      .idea .flow {
+      animation:none
+      }
+
+      }
+      section {
+      padding:3.5rem 0;
+      border-top:1px solid var(--line)
+      }
+      section[id] {
+      scroll-margin-top:3rem
+      }
+      h2 {
+      font-size:clamp(1.7rem,4vw,2.3rem);
+      margin-bottom:1.2rem
+      }
+      h3 {
+      font-size:1.3rem;
+      margin:2rem 0 .5rem
+      }
+      .lead {
+      font-size:1.15rem
+      }
+      figure {
+      margin:2rem 0
+      }
+      figcaption {
+      font-size:.9rem;
+      color:var(--mute);
+      margin-top:.5rem
+      }
+      .loop {
+      background:#fff;
+      border-radius:var(--r);
+      padding:.6rem;
+      max-width:36rem
+      }
+      .loop img {
+      margin:0 auto
+      }
+      .shot {
+      background:var(--bg2);
+      border-radius:var(--r);
+      padding:.5rem
+      }
+      .descr {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));
+      gap:.6rem;
+      margin:1.5rem 0 0;
+      padding:0;
+      list-style:none
+      }
+      .descr li {
+      background:var(--bg2);
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      padding:.6rem .8rem;
+      font-size:.95rem
+      }
+      .descr b {
+      display:block;
+      color:var(--key);
+      font-weight:600
+      }
+      .vid {
+      position:relative;
+      display:block;
+      border-radius:var(--r);
+      overflow:hidden;
+      background:#000;
+      aspect-ratio:16/9;
+      text-decoration:none
+      }
+      .vid img {
+      width:100%;
+      height:100%;
+      object-fit:cover
+      }
+      .vid::after {
+      content:"";
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:3.2rem;
+      height:3.2rem;
+      margin:-1.6rem 0 0 -1.6rem;
+      border-radius:50%;
+      background:rgba(14,19,34,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f0b95a' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/60% no-repeat;
+      border:1px solid var(--warm);
+      transition:transform .2s
+      }
+      .vid:hover::after {
+      transform:scale(1.12)
+      }
+      .cap {
+      font-size:.92rem;
+      color:var(--mute);
+      margin:.45rem 0 0
+      }
+      .cap a {
+      color:var(--ink)
+      }
+      .tl {
+      list-style:none;
+      margin:0;
+      padding:0
+      }
+      .tl>li {
+      display:grid;
+      grid-template-columns:7.5rem 1fr;
+      gap:0 1.5rem;
+      padding:1.8rem 0;
+      border-top:1px solid var(--line)
+      }
+      .tl>li:first-child {
+      border-top:0;
+      padding-top:.5rem
+      }
+      .when {
+      font-family:Fraunces,serif;
+      color:var(--warm);
+      font-size:1.05rem;
+      line-height:1.35
+      }
+      .tl h3 {
+      margin:0 0 .4rem;
+      font-size:1.25rem
+      }
+      .tl p {
+      margin:.4rem 0
+      }
+      .where {
+      color:var(--mute);
+      font-size:.95rem
+      }
+      .up {
+      border:1px solid var(--warm);
+      color:var(--warm);
+      border-radius:99px;
+      font:600 .75rem Inter,sans-serif;
+      padding:.1rem .6rem;
+      display:inline-block;
+      margin-top:.4rem
+      }
+      .ph {
+      border-radius:6px;
+      margin-top:.5rem
+      }
+      @media (max-width:640px) {
+      .tl>li {
+      grid-template-columns:1fr
+      }
+      .when {
+      margin-bottom:.3rem
+      }
+
+      }
+      .grid {
+      display:grid;
+      gap:1rem;
+      margin-top:1.2rem
+      }
+      .g3 {
+      grid-template-columns:repeat(3,minmax(10rem,1fr))
+      }
+      .thumb {
+      background:var(--bg2);
+      border-radius:var(--r);
+      overflow:hidden
+      }
+      .thumb img {
+      width:100%;
+      object-fit:cover
+      }
+      .thumb p {
+      margin:0;
+      padding:.45rem .7rem;
+      font-size:.9rem
+      }
+      .thumb .vid {
+      border-radius:0
+      }
+      .row2 {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));
+      gap:1rem;
+      margin-top:1.2rem
+      }
+      .row2 .shot img {
+      width:100%;
+      height:270px;
+      object-fit:contain
+      }
+      .small {
+      font-size:.92rem;
+      color:var(--mute)
+      }
+      ul.req {
+      padding-left:1.2rem
+      }
+      .media {
+      list-style:none;
+      padding:0;
+      margin:1rem 0;
+      line-height:2
+      }
+      audio {
+      width:100%;
+      margin-top:.6rem
+      }
+      footer {
+      border-top:1px solid var(--line);
+      padding:2.5rem 0 3.5rem;
+      color:var(--mute);
+      font-size:.95rem
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Sections"><div class="wrap">
+        <a href="#description">Project description</a><a href="#marco">Marco Mezquida</a><a href="#terraza">Ignasi Terraza</a><a href="#sonarmies">SonarMies 2023</a><a href="#collabs">Other collaborations</a><a href="#press">Media</a>
+      </div></nav>
+
+    <header class="hero"><div class="wrap">
+        <h1>Piano &amp; AI</h1>
+	<p class="lead">A musical conversation between a pianist and an artificial entity that listens and responds in real time.</p>
+        <svg class="idea" viewBox="0 0 900 400" role="img" aria-label="The Piano and AI loop: the pianist plays; the AI listens and analyses the sound, generates musical ideas, then synthesises and plays sound; the pianist listens and plays on">
+          <defs><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7fd6c8"/></marker><marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b49cf0"/></marker><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0b95a"/></marker></defs>
+
+          <rect x="15" y="55" width="170" height="110" rx="14" fill="#161d33" stroke="#2a3352" stroke-width="2"/>
+          <g fill="#e9e7f1">
+            <rect x="28" y="75" width="23" height="70" rx="2"/>
+            <rect x="52" y="75" width="23" height="70" rx="2"/>
+            <rect x="76" y="75" width="23" height="70" rx="2"/>
+            <rect x="100" y="75" width="23" height="70" rx="2"/>
+            <rect x="124" y="75" width="23" height="70" rx="2"/>
+            <rect x="148" y="75" width="23" height="70" rx="2"/>
+	  </g>
+	  <g fill="#0e1322">
+            <rect x="45" y="75" width="15" height="42" rx="2"/>
+            <rect x="69" y="75" width="15" height="42" rx="2"/>
+            <rect x="117" y="75" width="15" height="42" rx="2"/>
+             <rect x="141" y="75" width="15" height="42" rx="2"/> 
+	  </g>
+
+	  <rect x="210" y="35" width="670" height="200" rx="14" stroke="#3a4362"  fill="#161d33" stroke-width="2"/>
+
+          <rect x="241" y="55" width="170" height="110" rx="14" fill="#161d33" stroke="#7fd6c8" stroke-width="2"/><path d="M257 110H277L282 78L289 142L296 88L305 132L314 110H334L339 96L346 124L353 110H372L377 100L383 120L388 110H395" fill="none" stroke="#7fd6c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="467" y="55" width="170" height="110" rx="14" fill="#161d33" stroke="#b49cf0" stroke-width="2"/><g stroke="#b49cf0" stroke-width="3" stroke-linecap="round"><path d="M503 100L535 138L575 92L600 135M503 100L575 92M535 138L600 135" fill="none"/></g><g fill="#b49cf0"><circle cx="503" cy="100" r="9"/><circle cx="535" cy="138" r="9"/><circle cx="575" cy="92" r="9"/><circle cx="600" cy="135" r="9"/></g>
+          <rect x="693" y="55" width="170" height="110" rx="14" fill="#161d33" stroke="#f0b95a" stroke-width="2"/><polygon points="722,100 744,100 768,80 768,150 744,130 722,130" fill="#f0b95a"/><g fill="none" stroke="#f0b95a" stroke-width="3" stroke-linecap="round"><path d="M785 100Q800 115 785 130"/><path d="M797 88Q822 115 797 142"/><path d="M809 76Q843 115 809 154"/></g>
+
+        
+	  <path class="flow" d="M189 110H237" fill="none" stroke="#7fd6c8" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ak)"/><path class="flow" d="M415 110H463" fill="none" stroke="#b49cf0" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#av)"/><path class="flow" d="M641 110H689" fill="none" stroke="#f0b95a" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#aw)"/><path class="flow" d="M778 232C778 322 100 322 100 232" fill="none" stroke="#f0b95a" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#aw)"/>
+          <g text-anchor="middle" font-size="18" fill="#e9e7f1">
+            <text x="100" y="192">The pianist</text><text x="100" y="218">improvises</text>
+            <text x="326" y="192">Listens</text><text x="326" y="218">and analyses</text>
+            <text x="552" y="192">Generates</text><text x="552" y="218">musical ideas</text>
+            <text x="778" y="192">Synthesises</text><text x="778" y="218"> & plays audio</text>
+            <text x="550" y="260">AI System overview</text>
+	  </g>
+          <text x="439" y="342" text-anchor="middle" font-size="18" fill="#e9e7f1">The pianist listens, reacts and improvises</text>
+        </svg>
+
+        <p class="links">Collaborations: <a href="#marco">Marco Mezquida</a> · <a href="#terraza">Ignasi Terraza</a> · <a href="#sonarmies">SonarMies 2023</a></p>
+      </div></header>
+
+
+
+    <main>
+      <section id="description"><div class="wrap">
+          <h2>Project description</h2>
+          <div class="narrow">
+		  <p class="lead">The <em>Piano &amp; AI</em> project explores co-improvisation between a pianist and an AI system.</p>
+		  <p>Two microphones capture the sound of the piano. Signal processing and machine learning tools extract musically relevant parameters such as onset time, pitch, chord, scale, BPM, loudness and spectral features that characterise the timbre of the instrument. This information is used by several generative models to design a musical response. Finally, the system synthesises and plays the audio response in real time. The pianist hears the response, is inspired by it and responds as they would to another musician.</p>
+            <p>To structure concerts, the project has created several soundscapes or <em>textures</em>. Each can respond to the performance using any of the extracted descriptors, creating a wide range of sonic atmospheres.</p>
+          </div>
+          <figure>
+            <div class="shot"><img src="img/system-loop.jpg" width="1500" height="850" loading="lazy" alt="Diagram of the continuous loop: the pianist's acoustic performance is captured, analysed, turned into an improvisation by specialised agents, synthesised, and played back through loudspeakers to the pianist"></div>
+            <figcaption>The continuous loop. Acoustic features (pitch, tempo, rhythm) feed an improvisation logic built on Markov chains, memory recall and generative algorithms. Specialised improvisation agents drive real-time sound synthesis, and the pianist hears and reacts to the result.</figcaption>
+          </figure>
+
+	  <!--
+          <ul class="descr" aria-label="Extracted descriptors">
+            <li><b>Loudness</b>how strongly the piano is played</li>
+            <li><b>Pitch</b>the notes being played</li>
+            <li><b>Onset trigger</b>the instant a note starts</li>
+            <li><b>Time since last onset</b>rhythmic density</li>
+            <li><b>BPM</b>the tempo</li>
+            <li><b>Timbre</b>the spectral colour of the sound</li>
+          </ul>
+<p>These tools were trained and optimised on a database recorded by <a href="https://marcomezquida.com/" target="_blank" rel="noopener">Marco Mezquida</a> for this project and on the <a href="https://magenta.tensorflow.org/datasets/maestro" target="_blank" rel="noopener">Google Magenta Maestro Database</a>.</p>
+	  -->
+
+
+          <h3>Design principles</h3>
+          <div class="narrow">
+            <p>The system is designed around a few requirements:</p>
+            <ul class="req">
+              <li>it works in real time;</li>
+              <li>it relies purely on the acoustic input of the piano;</li>
+              <li>it runs on a laptop, with no internet connection;</li>
+              <li>it is explicable, so that it can keep evolving;</li>
+              <li>it is a platform to study signal processing, machine learning and artificial intelligence;</li>
+              <li>it helps explore new musical ideas.</li>
+            </ul>
+            <p>The aim is not to imitate the pianist. It is to open musical territory that is hard to reach without AI, and to push the musician to explore it. The system does not rely on a language model: it listens to sound and responds with sound.</p>
+          </div>
+
+
+	  <h3>The interface</h3>
+          <figure>
+            <div class="shot"><img src="img/interface-main.png" width="1200" height="724" loading="lazy" alt="Screenshot of the system interface with waveforms, descriptor displays, a rhythmic matrix and a keyboard"></div>
+            <figcaption>The system interface used to monitor the system behaviour during rehearsals and concerts.</figcaption>
+          </figure>
+
+
+	  <h3>From autonomous engine to AI-based instrument</h3>
+          <div class="narrow"><p>The system has recently been extended to involve several musicians and support open-ended scenarios. As a result, the person responsible for the AI system can interact with it by modifying some of its design parameters. This interaction currently takes place via an iPad.</p></div>
+          <div class="row2">
+            <figure style="margin:1rem 0"><div class="shot"><img src="img/ai-instrument.jpg" loading="lazy" alt="Diagram of the AI-based instrument, in which a second performer controls the engine parameters through an iPad."></div><figcaption>A controller can be used to interact with the system.</figcaption></figure>
+            <figure style="margin:1rem 0"><div class="shot"><img src="img/interface-controller.jpg" loading="lazy" alt="The controller interface"></div><figcaption>Example of iPad interface.</figcaption></figure>
+          </div>
+        </div></section>
+
+
+      <section id="story"><div class="wrap">
+          <h2>How it started</h2>
+          <div class="narrow">
+            <p>The project began in mid-2021 as a collaboration between <a href="https://sonar.es/" target="_blank" rel="noopener">Sónar</a>, <a href="https://www.upc.edu/" target="_blank" rel="noopener">Universitat Politècnica de Catalunya (UPC)</a> and <a href="https://beteve.cat/" target="_blank" rel="noopener">Betevé</a>, in the context of the AI and Music S+T+ARTS Festival. The challenge was to create a duo between the pianist Marco Mezquida and an AI system, for the inaugural concert of the festival. The system was first developed by Philippe Salembier, Josep M. Comajuncosas, Ivan Paz and Joan Cañelles (Shelly). Most rehearsals took place at the <a href="https://www.esmuc.cat/" target="_blank" rel="noopener">Escola Superior de Música de Catalunya (ESMUC)</a>. The project was developed under the artistic direction of Marco Mezquida, who conceived the performance, guided its musical development, and recorded the material used to train the system.</p>
+          </div>
+        </div></section>
+
+
+      <section id="marco"><div class="wrap">
+          <h2>With Marco Mezquida</h2>
+          <div class="narrow">
+            <p class="lead">Pianist <a href="https://marcomezquida.com/" target="_blank" rel="noopener">Marco Mezquida</a> is the project’s first and longest-standing collaborator. He helped shape the project’s development, gave the inaugural concert, and has performed with the system on many stages since.</p>
+          </div>
+          <ol class="tl" style="margin-top:1.5rem">
+            <li><div class="when">27 October 2021</div><div><h3>Auditori de Barcelona</h3><p class="where">Barcelona</p><p>Inaugural concert of the AI and Music S+T+ARTS Festival.</p>
+		<div style="max-width:24rem;margin-top:.6rem"><a class="vid" target="_blank" rel="noopener" href="https://youtu.be/dHh4vP5T6VM" aria-label="Play the Auditori concert"><img src="img/PianoAI2_2.png" alt="" width="357" height="183"></a><p class="cap">Recording of the concert </p><p> <a href="https://www.youtube.com/watch?v=XWiVV3dh2aQ&amp;t=203s" target="_blank" rel="noopener">"Making of" documentary excerpt</a></p></div></div></li>
+            <li><div class="when">8 April 2022</div><div><h3>Sónar Lisbon</h3><p class="where">Lisbon, Portugal</p><img class="ph" src="img/SonarLisbon_0.jpeg" width="380" height="100" alt="Concert at Sónar Lisbon"></div></li>
+            <li><div class="when">16 May 2022</div><div><h3>Palau de Pedralbes</h3><p class="where">Barcelona</p><img class="ph" src="img/Palau_Pedralbes.jpeg" width="380" height="100" alt="Concert at Palau de Pedralbes"></div></li>
+            <li><div class="when">2 June 2022</div><div><h3>Teatre Principal de Terrassa</h3><p class="where">Terrassa</p>
+                <div style="max-width:24rem;margin-top:.6rem"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/live/WS_8wpJ3LD4?t=5967" aria-label="Play the Terrassa concert"><img src="img/PianoAI3.png" alt="" width="357" height="213"></a><p class="cap">Recording of the concert</p></div></div></li>
+            <li><div class="when">17 February 2023</div><div><h3>CosmoCaixa</h3><p class="where">Barcelona</p><img class="ph" src="img/CosmoCaixa.jpeg" width="380" height="100" alt="Concert at CosmoCaixa"></div></li>
+            <li><div class="when">13 June 2023</div><div><h3>SonarMies press presentation</h3><p class="where">Mies van der Rohe Pavilion, Barcelona</p><p>Marco Mezquida opened the <a href="#sonarmies">“Reprocessing… Piano &amp; AI”</a> event.</p>
+                <div style="max-width:24rem;margin-top:.6rem"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=lmIcG5QSznQ" aria-label="Play the press presentation"><img src="img/SonarMies_Marco.png" alt="" width="357" height="200"></a><p class="cap">Press presentation</p></div></div></li>
+	    <li><div class="when">15 November 2025</div><div><h3>Conde Duque</h3><p class="where">Madrid</p><img class="ph" src="img/CondeDuque.png" width="380" height="100" alt="Concert at Conde Duque"></div></li>
+
+            <li><div class="when">2027</div><div><h3>Milan</h3><p class="where">Italy</p><span class="up">Upcoming</span></div></li>
+          </ol>
+        </div></section>
+
+
+
+
+
+
+      <section id="terraza"><div class="wrap">
+          <h2>With Ignasi Terraza: Improv.IA</h2>
+          <div class="narrow">
+            <p class="lead">In early 2025, pianist Ignasi Terraza and Philippe Salembier began developing Improv.IA, a framework in which generated music moves between styles, combining extended piano ideas with co-improvisation. This creates new challenges for music generation and for the system’s harmonic and rhythmic responses.</p>
+          </div>
+          <ol class="tl" style="margin-top:1.5rem">
+            <li><div class="when">Early 2025</div><div><h3>The collaboration begins</h3></div></li>
+            <li><div class="when">October 2025</div><div><h3>UAB Innovation Week</h3><p class="where">Universitat Autònoma de Barcelona</p><p>First presentation of Improv.IA, at an event on arts, innovation and AI organised by the <a href="https://www.iiia.csic.es/en-us/research/project/?project_id=255#team" target="_blank" rel="noopener">HARMON.IA</a> project.</p>
+                <div style="max-width:24rem;margin-top:.6rem"><a class="vid" target="_blank" rel="noopener" href="https://youtu.be/2dH7Fq6Xb5g" aria-label="Play UAB Innovation Week"><img src="img/ImprovIA1.JPG" alt="" width="420" height="200"></a><p class="cap">Recording (excerpt)</p></div></div></li>
+            <li><div class="when">19 February 2026</div><div><h3>Palau de la Música Catalana</h3><p class="where">Petit Palau, Barcelona</p><p>Concert within <a href="https://www.artificia.pro/artificia-live-2026/" target="_blank" rel="noopener">Artificia Live 2026</a>.</p>
+                <div style="max-width:24rem;margin-top:.6rem"><a class="vid" target="_blank" rel="noopener" href="https://youtu.be/1LfHASnschw" aria-label="Play the Palau de la Música Catalana concert"><img src="img/ImprovIA2_0.JPG" alt="" width="277" height="200"></a><p class="cap">Recording (excerpt) </p></div></div></li>
+            <li><div class="when">18 June 2026</div><div><h3>Sónar+D</h3><p class="where">Llotja de Mar, Barcelona</p>
+		<div style="max-width:24rem;margin-top:.6rem"><a class="vid" target="_blank" rel="noopener" href="https://youtu.be/WvNDCiBRdX4?si" aria-label="Play at Sonar+D"><img src="img/Sonar+D_ImprovIA.JPG" alt="" width="277" height="200"></a><p class="cap">Recording (excerpt) </p></div></div></li>
+          </ol>
+        </div></section>
+
+
+
+
+
+      <section id="sonarmies"><div class="wrap">
+          <h2>SonarMies: “Reprocessing… Piano &amp; AI”</h2>
+          <div class="narrow">
+            <p class="where">Mies van der Rohe Pavilion, Barcelona · June 2023</p>
+            <p>For Sónar’s 30th anniversary, the project evolved into an event built on openness and creative experimentation, hosted at the <a href="https://miesbcn.com/calendar/sonarmies/" target="_blank" rel="noopener">Mies van der Rohe Pavilion</a>. After the press presentation on 13 June led by Marco Mezquida, six public sessions were held from 15 to 17 June, presented by Lluís Nacenta. Six artists met the AI for the first time: each discovered it, engaged in dialogue with it, and sometimes challenged it.</p>
+          </div>
+          <div style="max-width:26rem;margin-top:1.2rem"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=k3G6KfrsE6k" aria-label="Play the summary video"><img src="img/SonarMies_Reprocessing.png" alt="" width="380" height="200"></a><p class="cap">Summary of the six sessions</p></div>
+          <h3>The six sessions</h3>
+          <div class="grid g3">
+            <div class="thumb"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=4UlnpuP8Gfs" aria-label="Play Carles Viarnès"><img src="img/SonarMies_C_Carles.png" alt="" width="170" height="100"></a><p><a href="http://www.carlesviarnes.com/" target="_blank" rel="noopener">Carles Viarnès</a></p></div>
+            <div class="thumb"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=zgUciW1c8u4" aria-label="Play CLARAGUILAR"><img src="img/SonarMies_C_Clara.png" alt="" width="170" height="100"></a><p><a href="https://www.claraguilar.com/" target="_blank" rel="noopener">CLARAGUILAR</a></p></div>
+            <div class="thumb"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=QcyFRE4xQfw" aria-label="Play Marina Herlop"><img src="img/SonarMies_C_Marina.png" alt="" width="170" height="100"></a><p><a href="https://ca.wikipedia.org/wiki/Marina_Herlop" target="_blank" rel="noopener">Marina Herlop</a></p></div>
+            <div class="thumb"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YqcZWm5ofgM" aria-label="Play Francesco Tristano"><img src="img/SonarMies_C_Francesco.png" alt="" width="170" height="100"></a><p><a href="https://francescotristano.com/" target="_blank" rel="noopener">Francesco Tristano</a></p></div>
+            <div class="thumb"><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VilM1YqFeAk" aria-label="Play Lluïsa Espigolé"><img src="img/SonarMies_C_Lluisa.png" alt="" width="170" height="100"></a><p><a href="https://www.lluisaespigole.com/" target="_blank" rel="noopener">Lluïsa Espigolé</a></p></div>
+            <div class="thumb"><a class="vid" target="_blank" rel="noopener" href="https://youtu.be/hUAFuYO66rw" aria-label="Play Killin’Cactuz"><img src="img/SonarMies_C_Killing.png" alt="" width="170" height="100"></a><p>Adria González (Killin’Cactuz)</p></div>
+          </div>
+          <p class="small" style="margin-top:1.2rem">More about the event in the <em>Algorrritmes UPC</em> podcast (Catalan and Spanish), “Música, llum i intel·ligència artificial: comença l’espectacle”: <a href="https://open.spotify.com/episode/7HL3eXMm7rR5YtzvRzPpQu" target="_blank" rel="noopener">Spotify</a> · <a href="https://www.youtube.com/watch?v=pgz5PCZmQvE" target="_blank" rel="noopener">YouTube</a>.</p>
+        </div></section>
+
+
+
+
+      <section id="collabs"><div class="wrap">
+          <h2>Other collaborations</h2>
+          <ol class="tl">
+            <li><div class="when">October 2023</div><div><h3>Manel Camp, Fira Mediterrània</h3><p class="where">Manresa</p>
+                <p>A session similar to SonarMies: pianist <a href="https://es.wikipedia.org/wiki/Manel_Camp" target="_blank" rel="noopener">Manel Camp</a> was invited to interact with the system for the first time, and the AI discovered new musical ground.</p>
+                <div class="row2"><div class="ph"><img src="img/Fira_Mediterrania_C_Manel.jpg" width="340" height="200" alt="Manel Camp at the piano, Fira Mediterrània"><p>Listen to an excerpt of the session:<audio controls preload="none" src="img/Manel%20Camp.mp3"></audio></p></div></div></div></li>
+            <li><div class="when">October 2024</div><div><h3>RTVE La 2 Catalunya, <em>En Router</em></h3><p>A session with Manel Camp was recorded for the TV programme <a href="https://www.rtve.es/play/videos/en-router/router-oci-cultura-entreteniment-bages/16286316/" target="_blank" rel="noopener"><em>En Router</em>, presented by Thais Villas</a> (episode “Oci, cultura i entreteniment al Bages”).</p></div></li>
+            <li><div class="when">December 2024</div><div><h3>RNE Radio 4, <em>L’Entrellat – Backstage</em></h3><p>Ricard Robles and Samanta Villar discuss collaborations between artists and researchers, including Piano &amp; AI: <a href="https://www.rtve.es/play/audios/lentrellat/backstage-fusio-dintel-ligencia-artificial-musica/16375824/" target="_blank" rel="noopener">“Fusió d’Intel·ligència Artificial i Música”</a>.</p></div></li>
+            <li><div class="when">March 2025</div><div><h3>CSMA Improvisation Days</h3><p class="where">Conservatorio Superior de Música de Aragón, Zaragoza</p><p>Students explored the system in a session that brought discoveries for both them and the AI.</p><img class="ph" src="img/CSMA_Zaragoza_0.jpg" width="427" height="240" alt="Poster of the II Jornadas de Improvisación CSMA"></div></li>
+            <li><div class="when">May 2025</div><div><h3>Lluïsa Espigolé</h3><p class="where">“Reprocessing… Piano + AI” · “Sentir Música Callada: Escoda, So i Algoritme”, Lo Pati, Amposta</p>
+                <p>As part of the collaboration with <a href="https://www.lluisaespigole.com/" target="_blank" rel="noopener">Lluïsa Espigolé</a>, a concert took place at the Lo Pati Centre for Art in Amposta in May 2025.</p>
+                <div class="row2"><div><a class="vid" target="_blank" rel="noopener" href="https://youtu.be/7t1mPN9Gj0s" aria-label="Play the teaser"><img src="img/Lluisa_Espigole_Teaser.png" alt="" width="274" height="200"></a><p class="cap">Teaser: Re-processing Piano + AI</p></div>
+                <div><img class="ph" style="margin-top:0" src="img/Lo_Pati.jpeg" width="356" height="200" alt="Poster of the concert at Lo Pati"><p class="cap">Lo Pati concert poster</p></div></div></div></li>
+          </ol>
+        </div></section>
+
+      <section id="press"><div class="wrap">
+          <h2>Media</h2>
+          <ul class="media">
+            <li><a href="https://www.youtube.com/watch?v=pgz5PCZmQvE" target="_blank" rel="noopener">Algorrritmes UPC podcast, SonarMies</a> (YouTube) · <a href="https://open.spotify.com/episode/7HL3eXMm7rR5YtzvRzPpQu" target="_blank" rel="noopener">Spotify</a></li>
+            <li><a href="https://www.rtve.es/play/videos/en-router/router-oci-cultura-entreteniment-bages/16286316/" target="_blank" rel="noopener">RTVE <em>En Router</em></a>, October 2024</li>
+            <li><a href="https://www.rtve.es/play/audios/lentrellat/backstage-fusio-dintel-ligencia-artificial-musica/16375824/" target="_blank" rel="noopener">RNE Radio 4, <em>L’Entrellat – Backstage</em></a>, December 2024</li>
+          </ul>
+        </div></section>
+    </main>
+
+    <footer><div class="wrap">
+        <p><strong style="color:var(--ink)">Piano &amp; AI</strong> has been developed since 2021 by the Image Processing Group in the Department of Signal Theory and Communications at <a href="https://www.upc.edu/" target="_blank" rel="noopener">Universitat Politècnica de Catalunya · BarcelonaTech</a>. Project lead: Philippe Salembier (<a href="mailto:philippe.salembier@upc.edu">philippe.salembier@upc.edu</a>). The original page was hosted at imatge.upc.edu.</p>
+      </div></footer>
+  </body>
+</html>
