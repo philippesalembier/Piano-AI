@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Piano &amp; AI – a musical dialogue between a pianist and an artificial entity</title>
-    <meta name="description" content="Piano & AI: a real-time improvisation system in which an AI listens to a pianist and answers with sound. Concerts since 2021 with Marco Mezquida, Ignasi Terraza, Francesco Tristano, Manel Camp, Lluïsa Espigolé and many others.">
+    <meta name="description" content="Piano & AI: a real-time improvisation system in which an AI listens to a pianist and answers with sound. Concerts since 2021 with Marco Mezquida, Ignasi Terraza, Francesco Tristano, Manel Camp, Lluïsa Espigolé and others. Project by Philippe Salembier">
     <link rel="canonical" href="https://philippesalembier.github.io/Piano-AI/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Piano & AI">
@@ -17,7 +17,7 @@
       "@context": "https://schema.org",
       "@type": "CreativeWork",
       "name": "Piano & AI",
-      "description": "A real-time musical interaction loop between a pianist and an artificial entity.",
+      "description": "Piano & AI: a real-time improvisation system in which an AI listens to a pianist and answers with sound. Concerts since 2021 with Marco Mezquida, Ignasi Terraza, Francesco Tristano, Manel Camp, Lluïsa Espigolé and others. Project by Philippe Salembier",
       "creator": {
       "@type": "Person",
       "name": "Philippe Salembier"
@@ -84,7 +84,7 @@
       position:sticky;
       top:0;
       z-index:5;
-      background:rgba(14,19,34,.92);
+      background:rgba(20, 25, 42, 0.98);
       backdrop-filter:blur(8px);
       border-bottom:1px solid var(--line)
       }
@@ -94,21 +94,29 @@
       overflow-x:auto;
       padding-top:.7rem;
       padding-bottom:.7rem;
-      font-size:.92rem;
+      font-size:1.00rem;
       white-space:nowrap
       }
       nav a {
       color:var(--mute);
       text-decoration:none
       }
+      nav a {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: none;
+      padding: .25rem .4rem;
+      border-radius: 4px;
+      }
       nav a:hover {
-      color:var(--ink)
+      color: var(--key);
+      background: var(--bg2);
       }
       .hero {
       padding:5rem 0 3rem
       }
       .hero h1 {
-      font-size:clamp(3rem,10vw,6.5rem);
+      font-size:clamp(2.5rem,8vw,5rem);
       letter-spacing:-.02em
       }
       .hero p {
@@ -122,10 +130,11 @@
       margin-top:1.2rem
       }
       .idea {
-      width:100%;
+      --idea-scale:70%;
+      width:var(--idea-scale);
       max-width:56rem;
       height:auto;
-      margin-top:2.5rem;
+      margin:1rem auto 0;
       display:block
       }
       .idea text {
@@ -414,13 +423,14 @@
       <section id="description"><div class="wrap">
           <h2>Project description</h2>
           <div class="narrow">
-		  <p class="lead">The <em>Piano &amp; AI</em> project explores co-improvisation between a pianist and an AI system.</p>
-		  <p>Two microphones capture the sound of the piano. Signal processing and machine learning tools extract musically relevant parameters such as onset time, pitch, chord, scale, BPM, loudness and spectral features that characterise the timbre of the instrument. This information is used by several generative models to design a musical response. Finally, the system synthesises and plays the audio response in real time. The pianist hears the response, is inspired by it and responds as they would to another musician.</p>
-            <p>To structure concerts, the project has created several soundscapes or <em>textures</em>. Each can respond to the performance using any of the extracted descriptors, creating a wide range of sonic atmospheres.</p>
+		  <p class="lead">The <em>Piano &amp; AI</em> project explores co-improvisation between a pianist and an AI system. The system architecture follows the fundamental cycle of an improviser: listen, form musical ideas, and play.</p>
+      		  <p><strong>Listen — analysis.</strong> Two microphones capture the piano. Signal-processing and machine-learning tools analyse the sound and identify musical features such as note onsets, pitch, chords, scale, tempo, loudness and timbre. These features give the system information about what the pianist is playing.</p>
+		  <p><strong>Form musical ideas — generation.</strong> Generative models use that information to shape a musical response. Some generative models respond to a short-term analysis of the pianist’s current playing, while others draw on longer-term learning, including patterns learned during rehearsals. </p>
+                  <p><strong>Play — synthesis.</strong> The system turns its musical ideas into sound and plays the response back to the pianist. For concerts, the project organises responses into soundscapes, or textures. Each texture can draw on a selected subset of the extracted features and generated musical ideas to respond to the pianist’s performance and create a distinct sonic atmosphere. The pianist listens and responds, continuing the co-improvisation in real time.</p>
           </div>
           <figure>
             <div class="shot"><img src="img/system-loop.jpg" width="1500" height="850" loading="lazy" alt="Diagram of the continuous loop: the pianist's acoustic performance is captured, analysed, turned into an improvisation by specialised agents, synthesised, and played back through loudspeakers to the pianist"></div>
-            <figcaption>The continuous loop. Acoustic features (pitch, tempo, rhythm) feed an improvisation logic built on Markov chains, memory recall and generative algorithms. Specialised improvisation agents drive real-time sound synthesis, and the pianist hears and reacts to the result.</figcaption>
+	    <figcaption>The continuous loop. Acoustic features (pitch, tempo, rhythm, etc.) feed an improvisation logic built on Markov chains, short-term, long-term memory recall and generative algorithms. Specialised <em> textures </em> drive real-time sound synthesis, and the pianist hears and reacts to the result.</figcaption>
           </figure>
 
 	  <!--
@@ -447,14 +457,14 @@
               <li>it is a platform to study signal processing, machine learning and artificial intelligence;</li>
               <li>it helps explore new musical ideas.</li>
             </ul>
-            <p>The aim is not to imitate the pianist. It is to open musical territory that is hard to reach without AI, and to push the musician to explore it. The system does not rely on a language model: it listens to sound and responds with sound.</p>
+            <p>Note that the aim is not to imitate the pianist. It is to open musical territory that is hard to reach without AI, and to push the musician to explore it. The system does not rely on a language model: it listens to sound and responds with sound.</p>
           </div>
 
 
 	  <h3>The interface</h3>
           <figure>
             <div class="shot"><img src="img/interface-main.png" width="1200" height="724" loading="lazy" alt="Screenshot of the system interface with waveforms, descriptor displays, a rhythmic matrix and a keyboard"></div>
-            <figcaption>The system interface used to monitor the system behaviour during rehearsals and concerts.</figcaption>
+            <figcaption>Example of system interface used to monitor the system behaviour during rehearsals and concerts.</figcaption>
           </figure>
 
 
@@ -470,7 +480,7 @@
       <section id="story"><div class="wrap">
           <h2>How it started</h2>
           <div class="narrow">
-            <p>The project began in mid-2021 as a collaboration between <a href="https://sonar.es/" target="_blank" rel="noopener">Sónar</a>, <a href="https://www.upc.edu/" target="_blank" rel="noopener">Universitat Politècnica de Catalunya (UPC)</a> and <a href="https://beteve.cat/" target="_blank" rel="noopener">Betevé</a>, in the context of the AI and Music S+T+ARTS Festival. The challenge was to create a duo between the pianist Marco Mezquida and an AI system, for the inaugural concert of the festival. The system was first developed by Philippe Salembier, Josep M. Comajuncosas, Ivan Paz and Joan Cañelles (Shelly). Most rehearsals took place at the <a href="https://www.esmuc.cat/" target="_blank" rel="noopener">Escola Superior de Música de Catalunya (ESMUC)</a>. The project was developed under the artistic direction of Marco Mezquida, who conceived the performance, guided its musical development, and recorded the material used to train the system.</p>
+		  <p>The project began in mid-2021 as a collaboration between <a href="https://sonar.es/" target="_blank" rel="noopener">Sónar</a>, <a href="https://www.upc.edu/" target="_blank" rel="noopener">Universitat Politècnica de Catalunya (UPC)</a> and <a href="https://beteve.cat/" target="_blank" rel="noopener">Betevé</a>, in the context of the AI and Music S+T+ARTS Festival. The challenge was to create a duo between the pianist Marco Mezquida and an AI system, for the inaugural concert of the festival. The system was first developed by Philippe Salembier, Josep M. Comajuncosas, Ivan Paz and Joan Cañelles (Shelly). Most rehearsals took place at the <a href="https://www.esmuc.cat/" target="_blank" rel="noopener">Escola Superior de Música de Catalunya (ESMUC)</a>. The project was developed under the artistic direction of <a href="https://marcomezquida.com/" target="_blank" rel="noopener">Marco Mezquida</a>, who conceived the performance, guided its musical development, and recorded the material used to train the system. <a href="https://www.linkedin.com/in/enric-palau-675506222/" target="_blank" rel="noopener"> Enric Palau </a> of Sónar also contributed actively to the project’s development, offering guidance and feedback.</p>
           </div>
         </div></section>
 
