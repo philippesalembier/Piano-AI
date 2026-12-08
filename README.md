@@ -34,4 +34,4 @@ The system has continued to evolve from a concert improvisation engine into an i
 
 ## Credits
 
-Developed since 2021 by the Image Processing Group in the Department of Signal Theory and Communications at Universitat Politècnica de Catalunya · BarcelonaTech. Project lead: **Philippe Salembier**.
+Developed since 2021 by the Image Processing Group in the Department of Signal Theory and Communications at Universitat Politècnica de Catalunya · BarcelonaTech. Project lead: **Philippe Salembier**. Collaborators: 2021: **Ivan Paz and Joan Cañelles (Shelly)**, 2021-2023: **Josep M. Comajuncosas**.
