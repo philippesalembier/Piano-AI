@@ -34,6 +34,6 @@ The system has continued to evolve from a concert improvisation engine into an i
 
 ## Credits
 
-Developed since 2021 by the Image Processing Group in the Department of Signal Theory and Communications at Universitat Politècnica de Catalunya · BarcelonaTech. 
+Piano & AI was developed at Universitat Politècnica de Catalunya · BarcelonaTech between 2021 and 2026, within the Image Processing Group of the Department of Signal Theory and Communications. The project continues to evolve independently, beyond its original UPC framework.
 
 Project lead: **Philippe Salembier**. Collaborators: 2021: **Ivan Paz and Joan Cañelles (Shelly)**, 2021-2023: **Josep M. Comajuncosas**.
